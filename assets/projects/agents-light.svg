@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="480" height="130" viewBox="0 0 480 130" role="img" aria-label="AI Chatbots &amp; Agents: LLM · RAG · Agentic AI">
-<rect width="480" height="130" rx="4" fill="#FFFFFF" stroke="#0369A1"/>
+<rect width="480" height="130" rx="14" fill="#FFFFFF" stroke="#0369A1"/>
 <rect x="0" y="0" width="6" height="130" rx="3" fill="#0369A1"/>
 <text x="28" y="34" font-family="'JetBrains Mono',Consolas,monospace" font-size="11" letter-spacing="1.5" fill="#0369A1">LLM · RAG · AGENTIC AI</text>
-<text x="28" y="72" font-family="'Space Grotesk','Segoe UI',Inter,Arial,sans-serif" font-size="24" font-weight="700" fill="#0F172A">AI Chatbots &amp; Agents</text>
-<text x="28" y="102" font-family="'Space Grotesk','Segoe UI',Inter,Arial,sans-serif" font-size="13" fill="#475569">n8n · LangGraph · LangChain · FAISS · webhooks</text>
+<text x="28" y="72" font-family="'Segoe UI',Inter,Arial,sans-serif" font-size="24" font-weight="700" fill="#0F172A">AI Chatbots &amp; Agents</text>
+<text x="28" y="102" font-family="'Segoe UI',Inter,Arial,sans-serif" font-size="13" fill="#475569">n8n · LangGraph · LangChain · FAISS · webhooks</text>
 </svg>

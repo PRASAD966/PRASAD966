@@ -3,7 +3,7 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/banners/header-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/banners/header-light.svg">
-  <img alt="Prasad Gugulothu: Engineering Intelligence. Generative AI and Python Engineer. Animated conceptual inference network cycling through Aivastra, RankPlex and AI Agents." src="assets/banners/header-dark.svg" width="100%">
+  <img alt="Prasad Gugulothu, Generative AI and Python Engineer" src="assets/banners/header-dark.svg" width="100%">
 </picture>
 
 **Python Developer | Generative AI & Automation** at Nice Digitals · Hyderabad, India
@@ -14,11 +14,7 @@
 
 ## About
 
-Building intelligent systems that transform complex problems into practical AI-powered solutions.
-
-I build Generative AI, LLM, RAG, Agentic AI and automation systems for production applications, using Python. My work spans diffusion-based virtual try-on, an SEO automation SaaS, and n8n / LangGraph chatbot workflows with retrieval-augmented generation. The [portfolio](https://prasad966.github.io/prasad-portfolio/) has an interactive version of the network above: switch between Aivastra, RankPlex and AI Agents and watch the architecture transform.
-
-*The banner is a conceptual illustration, not production telemetry.*
+I build Generative AI, LLM, RAG, Agentic AI and automation systems for production applications, using Python. My work spans diffusion-based virtual try-on, an SEO automation SaaS, and n8n / LangGraph chatbot workflows with retrieval-augmented generation.
 
 **Focus areas:** Generative AI · LLM engineering · RAG · Agentic AI · Computer vision · API engineering · Automation
 
