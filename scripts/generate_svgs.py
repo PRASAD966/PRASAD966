@@ -69,7 +69,7 @@ def stat_card(t: dict) -> str:
     for i, (label, val) in enumerate(items):
         x = 24 + i * 188
         shown = "n/a" if val is None else str(val)
-        cells.append(f'<g transform="translate({x},0)"><rect y="56" width="172" height="78" rx="10" fill="{t["surface2"]}" stroke="{t["border"]}"/><text x="16" y="96" {MONO} font-size="28" font-weight="700" fill="{t["accent"]}">{shown}<animate attributeName="opacity" from="0" to="1" dur="0.8s" begin="{i*0.15}s" fill="freeze"/></text><text x="16" y="120" {FONT} font-size="13" fill="{t["muted"]}">{escape(label)}</text></g>')
+        cells.append(f'<g transform="translate({x},0)"><rect y="56" width="172" height="78" rx="10" fill="{t["surface2"]}" stroke="{t["border"]}"/><text x="16" y="96" {MONO} font-size="28" font-weight="700" fill="{t["accent"]}">{shown}</text><text x="16" y="120" {FONT} font-size="13" fill="{t["muted"]}">{escape(label)}</text></g>')
     ts = DATA.get("generatedAt") or "unavailable"
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="980" height="190" viewBox="0 0 980 190" role="img" aria-label="GitHub statistics for PRASAD966">
 <rect width="980" height="190" rx="14" fill="{t["surface"]}" stroke="{t["border"]}"/>
@@ -88,7 +88,7 @@ def languages(t: dict) -> str:
         pct = l["bytes"] / total * 100
         y = 62 + i * 30
         w = 380 * pct / 100
-        rows.append(f'<text x="24" y="{y+12}" {FONT} font-size="13" fill="{t["text"]}">{escape(l["name"])}</text><rect x="130" y="{y}" width="380" height="14" rx="7" fill="{t["surface2"]}"/><rect x="130" y="{y}" width="{w:.1f}" height="14" rx="7" fill="{colors[i]}"><animate attributeName="width" from="0" to="{w:.1f}" dur="1s" begin="{i*0.12}s" fill="freeze"/></rect><text x="522" y="{y+12}" {MONO} font-size="12" fill="{t["muted"]}">{pct:.1f}%</text>')
+        rows.append(f'<text x="24" y="{y+12}" {FONT} font-size="13" fill="{t["text"]}">{escape(l["name"])}</text><rect x="130" y="{y}" width="380" height="14" rx="7" fill="{t["surface2"]}"/><rect x="130" y="{y}" width="{w:.1f}" height="14" rx="7" fill="{colors[i]}"></rect><text x="522" y="{y+12}" {MONO} font-size="12" fill="{t["muted"]}">{pct:.1f}%</text>')
     body = "".join(rows) if langs else f'<text x="24" y="80" {FONT} fill="{t["muted"]}">Language data unavailable</text>'
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="600" height="260" viewBox="0 0 600 260" role="img" aria-label="Language share in public repositories">
 <rect width="600" height="260" rx="14" fill="{t["surface"]}" stroke="{t["border"]}"/>
