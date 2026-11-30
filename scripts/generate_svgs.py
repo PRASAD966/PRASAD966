@@ -13,49 +13,18 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 DATA = json.loads((ROOT / "data" / "github.json").read_text(encoding="utf-8"))
 LOGOS = json.loads((ROOT / "data" / "logos.json").read_text(encoding="utf-8"))
-THEMES = {
-    "dark": dict(bg="#0B1018", surface="#111A26", surface2="#172638", accent="#38BDF8", accent2="#818CF8", text="#F1F5F9", muted="#94A3B8", border="#273549"),
-    "light": dict(bg="#F6F8FB", surface="#FFFFFF", surface2="#EAF0F7", accent="#0369A1", accent2="#4F46E5", text="#0F172A", muted="#475569", border="#D3DCE8"),
-}
-FONT = "font-family=\"'Segoe UI',Inter,Arial,sans-serif\""
-MONO = "font-family=\"'JetBrains Mono',Consolas,monospace\""
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from brand import THEMES, FONT, MONO, banner  # noqa: E402
 
 
 def write(rel: str, theme: str, svg: str) -> None:
     p = ROOT / "assets" / rel.replace("{t}", theme)
     p.parent.mkdir(parents=True, exist_ok=True)
+    for old in ('rx="14"', 'rx="10"', 'rx="16"', 'rx="7"'):
+        svg = svg.replace(old, 'rx="4"')
     p.write_text(svg, encoding="utf-8")
-
-
-def banner(t: dict) -> str:
-    import math
-    layers = [(560, 3), (680, 5), (800, 6), (920, 5), (1040, 3)]
-    nodes, lines, packets = [], [], []
-    pts = []
-    for x, n in layers:
-        pts.append([(x, 60 + (i + 0.5) * (200 / n)) for i in range(n)])
-    for li in range(len(pts) - 1):
-        for a in pts[li]:
-            for b in pts[li + 1]:
-                lines.append(f'<line x1="{a[0]}" y1="{a[1]:.0f}" x2="{b[0]}" y2="{b[1]:.0f}" stroke="{t["border"]}" stroke-width="1"/>')
-                if len(packets) < 14 and (len(lines) % 6 == 0):
-                    i = len(packets)
-                    packets.append(f'<circle r="3" fill="{t["accent"]}"><animateMotion dur="{2.2 + (i % 4) * 0.5}s" begin="{(i % 6) * 0.4}s" repeatCount="indefinite" path="M{a[0]},{a[1]:.0f} L{b[0]},{b[1]:.0f}"/></circle>')
-    for li, layer in enumerate(pts):
-        for x, y in layer:
-            nodes.append(f'<circle cx="{x}" cy="{y:.0f}" r="7" fill="{t["surface2"]}" stroke="{t["accent2"] if li == 2 else t["accent"]}" stroke-width="1.5"/>')
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="320" viewBox="0 0 1200 320" role="img" aria-label="Prasad Gugulothu, Generative AI and Python Engineer">
-<defs><pattern id="g" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="{t["border"]}" stroke-width="0.5" opacity="0.6"/></pattern></defs>
-<rect width="1200" height="320" rx="16" fill="{t["bg"]}"/><rect width="1200" height="320" rx="16" fill="url(#g)"/>
-<rect x="0.5" y="0.5" width="1199" height="319" rx="16" fill="none" stroke="{t["border"]}"/>
-{''.join(lines)}{''.join(nodes)}{''.join(packets)}
-<text x="56" y="62" {MONO} font-size="14" letter-spacing="2" fill="{t["accent"]}">PYTHON DEVELOPER | GENERATIVE AI &amp; AUTOMATION</text>
-<text x="56" y="130" {FONT} font-size="54" font-weight="700" fill="{t["text"]}">Prasad Gugulothu<animate attributeName="opacity" from="0" to="1" dur="1s" fill="freeze"/></text>
-<text x="56" y="176" {FONT} font-size="24" fill="{t["accent"]}">Generative AI &amp; Python Engineer</text>
-<text x="56" y="214" {FONT} font-size="16" fill="{t["muted"]}">LLMs · RAG · Agentic AI · Computer Vision · Automation</text>
-<text x="56" y="262" {MONO} font-size="13" fill="{t["muted"]}">Hyderabad, India · Nice Digitals<tspan fill="{t["accent"]}" opacity="1"> ▍<animate attributeName="opacity" values="1;0;1" dur="1s" repeatCount="indefinite"/></tspan></text>
-<text x="1150" y="300" {MONO} font-size="10" text-anchor="end" fill="{t["muted"]}">conceptual neural network illustration</text>
-</svg>'''
 
 
 def stat_card(t: dict) -> str:
@@ -69,7 +38,7 @@ def stat_card(t: dict) -> str:
     for i, (label, val) in enumerate(items):
         x = 24 + i * 188
         shown = "n/a" if val is None else str(val)
-        cells.append(f'<g transform="translate({x},0)"><rect y="56" width="172" height="78" rx="10" fill="{t["surface2"]}" stroke="{t["border"]}"/><text x="16" y="96" {MONO} font-size="28" font-weight="700" fill="{t["accent"]}">{shown}<animate attributeName="opacity" from="0" to="1" dur="0.8s" begin="{i*0.15}s" fill="freeze"/></text><text x="16" y="120" {FONT} font-size="13" fill="{t["muted"]}">{escape(label)}</text></g>')
+        cells.append(f'<g transform="translate({x},0)"><rect y="56" width="172" height="78" rx="10" fill="{t["surface2"]}" stroke="{t["border"]}"/><text x="16" y="96" {MONO} font-size="28" font-weight="700" fill="{t["accent"]}">{shown}</text><text x="16" y="120" {FONT} font-size="13" fill="{t["muted"]}">{escape(label)}</text></g>')
     ts = DATA.get("generatedAt") or "unavailable"
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="980" height="190" viewBox="0 0 980 190" role="img" aria-label="GitHub statistics for PRASAD966">
 <rect width="980" height="190" rx="14" fill="{t["surface"]}" stroke="{t["border"]}"/>
@@ -88,7 +57,7 @@ def languages(t: dict) -> str:
         pct = l["bytes"] / total * 100
         y = 62 + i * 30
         w = 380 * pct / 100
-        rows.append(f'<text x="24" y="{y+12}" {FONT} font-size="13" fill="{t["text"]}">{escape(l["name"])}</text><rect x="130" y="{y}" width="380" height="14" rx="7" fill="{t["surface2"]}"/><rect x="130" y="{y}" width="{w:.1f}" height="14" rx="7" fill="{colors[i]}"><animate attributeName="width" from="0" to="{w:.1f}" dur="1s" begin="{i*0.12}s" fill="freeze"/></rect><text x="522" y="{y+12}" {MONO} font-size="12" fill="{t["muted"]}">{pct:.1f}%</text>')
+        rows.append(f'<text x="24" y="{y+12}" {FONT} font-size="13" fill="{t["text"]}">{escape(l["name"])}</text><rect x="130" y="{y}" width="380" height="14" rx="7" fill="{t["surface2"]}"/><rect x="130" y="{y}" width="{w:.1f}" height="14" rx="7" fill="{colors[i]}"></rect><text x="522" y="{y+12}" {MONO} font-size="12" fill="{t["muted"]}">{pct:.1f}%</text>')
     body = "".join(rows) if langs else f'<text x="24" y="80" {FONT} fill="{t["muted"]}">Language data unavailable</text>'
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="600" height="260" viewBox="0 0 600 260" role="img" aria-label="Language share in public repositories">
 <rect width="600" height="260" rx="14" fill="{t["surface"]}" stroke="{t["border"]}"/>
