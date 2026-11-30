@@ -1,0 +1,38 @@
+name: Refresh GitHub analytics
+
+on:
+  schedule:
+    - cron: '17 */6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: analytics
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Collect GitHub data (keeps last good data on failure)
+        env:
+          GITHUB_TOKEN: ${{ secrets.ANALYTICS_TOKEN || secrets.GITHUB_TOKEN }}
+          GH_USER: PRASAD966
+        run: python scripts/update_analytics.py
+      - name: Validate data
+        run: python scripts/validate_data.py
+      - name: Regenerate SVG graphics
+        run: python scripts/generate_svgs.py
+      - name: Commit only if something changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/github.json assets
+          if git diff --cached --quiet; then echo "No changes"; else git commit -m "chore: refresh analytics [skip ci]" && git push; fi

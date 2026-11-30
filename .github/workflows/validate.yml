@@ -1,0 +1,32 @@
+name: Validate
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+    paths-ignore: ['assets/**', 'data/github.json']
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python scripts/validate_data.py
+      - run: python scripts/generate_svgs.py
+      - name: Check SVGs are well-formed XML
+        run: python -c "import glob,xml.dom.minidom as m; [m.parse(f) for f in glob.glob('assets/**/*.svg', recursive=True)]; print('svg ok')"
+      - name: Markdown links sanity (README exists, assets referenced exist)
+        run: |
+          python - <<'EOF'
+          import re, pathlib
+          t = pathlib.Path('README.md').read_text(encoding='utf-8')
+          missing = [p for p in re.findall(r'srcset="(assets/[^"]+)"|src="(assets/[^"]+)"', t) for p in p if p and not pathlib.Path(p).exists()]
+          assert not missing, missing
+          print('readme assets ok')
+          EOF
