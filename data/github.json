@@ -10,21 +10,21 @@
   "stars": 0,
   "repos": [
     {
-      "name": "PRASAD966",
-      "description": "Prasad Gugulothu | Generative AI and Python Engineering",
-      "language": "Python",
-      "stars": 0,
-      "url": "https://github.com/PRASAD966/PRASAD966",
-      "pushedAt": "2026-12-20T21:35:08Z",
-      "fork": false
-    },
-    {
       "name": "prasad-portfolio",
       "description": "Professional AI & Software Engineering Portfolio",
       "language": "TypeScript",
       "stars": 0,
       "url": "https://github.com/PRASAD966/prasad-portfolio",
-      "pushedAt": "2026-12-14T08:29:36Z",
+      "pushedAt": "2026-12-21T08:30:20Z",
+      "fork": false
+    },
+    {
+      "name": "PRASAD966",
+      "description": "Prasad Gugulothu | Generative AI and Python Engineering",
+      "language": "Python",
+      "stars": 0,
+      "url": "https://github.com/PRASAD966/PRASAD966",
+      "pushedAt": "2026-12-21T06:17:58Z",
       "fork": false
     },
     {
@@ -1582,5 +1582,5 @@
   },
   "pullRequests": 2,
   "errors": [],
-  "generatedAt": "2026-12-21T05:37:14+00:00"
+  "generatedAt": "2026-12-21T15:14:28+00:00"
 }
